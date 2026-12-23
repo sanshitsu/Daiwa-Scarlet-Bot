@@ -15,6 +15,7 @@ import {
 } from '../../src/db/repositories/index.js';
 import { D2dMultimediaService } from '../../src/integrations/d2d-multimedia.js';
 import { escapeDriveQueryValue, GoogleDriveService } from '../../src/integrations/google-drive.js';
+import { PlaneService } from '../../src/integrations/plane.js';
 import { evaluatePrivacyPolicy } from '../../src/memory/firewall.js';
 import { RhythmStateMachine } from '../../src/rhythm/state-machine.js';
 import { SkillRegistry } from '../../src/skills/loader.js';
@@ -175,6 +176,7 @@ describe('Google Drive Integration & Plugin Tools', () => {
           patchStore: new PatchProposalStore(),
           googleDrive: drive,
           d2dMultimedia: new D2dMultimediaService(configManager, new RhythmRepository(dbCtx.db)),
+          plane: new PlaneService(configManager),
           skillRegistry: new SkillRegistry(),
           imageGenerator: new FreeImageGenerator(
             new KeyPoolManager([]),

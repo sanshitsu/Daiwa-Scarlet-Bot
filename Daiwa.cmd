@@ -9,8 +9,9 @@ if /I "%~1"=="start" goto aktif
 if /I "%~1"=="dev" goto dev
 if /I "%~1"=="stop" goto stop
 if /I "%~1"=="deploy" goto deploy
+if /I "%~1"=="setup" goto setup
 
-echo Penggunaan: Daiwa.cmd [aktif^|dev^|stop^|deploy]
+echo Penggunaan: Daiwa.cmd [aktif^|dev^|stop^|deploy^|setup]
 exit /b 2
 
 :menu
@@ -31,4 +32,8 @@ exit /b %errorlevel%
 
 :deploy
 call npm run deploy-commands
+exit /b %errorlevel%
+
+:setup
+call npm run setup
 exit /b %errorlevel%

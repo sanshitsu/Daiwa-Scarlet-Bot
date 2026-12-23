@@ -2,7 +2,7 @@
 
 ![Status Sistem & Persona Daiwa Scarlet](./docs/screenshots/01-hero-status.png)
 
-Bot Discord asisten pribadi kelas profesional bergaya **Daiwa Scarlet** (*Umamusume: Pretty Derby*) berbasis **TypeScript strict**, **Multi-Provider AI Gratis** (dengan rotasi multi-key per-model & Circuit Breaker), **Hard Privacy Firewall** untuk interaksi multi-user, **Work-Rhythm Engine (09:00–19:00 WIB)**, **D2D Multimedia Auto-Report (09:00–09:29 WIB)**, **Creative & Graphic Design Studio**, **Kyou Copywriting Skills**, **Engineering Co-Pilot**, **Continuous Learning Memory**, dan **Google Drive Integration**.
+Bot Discord asisten pribadi kelas profesional bergaya **Daiwa Scarlet** (*Umamusume: Pretty Derby*) berbasis **TypeScript strict**, **Multi-Provider AI Gratis** (dengan rotasi multi-key per-model & Circuit Breaker), **Hard Privacy Firewall** untuk interaksi multi-user, **Work-Rhythm Engine (09:00–19:00 WIB)**, **Plane Task & Deadline Reminder**, **D2D Multimedia Auto-Report (09:00–09:29 WIB)**, **Creative & Graphic Design Studio**, **Kyou Copywriting Skills**, **Engineering Co-Pilot**, **Continuous Learning Memory**, dan **Google Drive Integration**.
 
 Lihat dokumentasi lengkap:
 - Blueprint arsitektur: [plan.md](./plan.md)
@@ -46,17 +46,18 @@ Lihat dokumentasi lengkap:
 - **Zero-Cost Resilient AI Router:** Mendukung **Google AI Studio** (rotasi multi-key dengan *per-model cooldown pool*), **Groq Free Tier** (LLM cepat + Whisper STT *voice note*), **OpenRouter (`openrouter/free`)**, dan **Ollama lokal**.
 - **Persona Daiwa Scarlet & Multi-User Awareness:** *Tsundere Dial* (`1–5`), *Dynamic Mood State*, membaca 12 pesan terakhir channel + pesan yang di-reply, **Secretary Relay** otomatis saat Deep Work, serta **Hard Privacy Firewall** di level kode & query database.
 - **Continuous Learning Memory:** Otomatis mengekstrak `preference`, `lesson`, `project`, `fact`, dan `social` di background dengan deduplikasi & *importance reinforcement*, ditambah `/memory teach` & `/memory learn`.
-- **Ketahanan Produksi:** Single-Instance PID Lock, event deduplication 5 menit, antrean per-user, code-block-safe message splitter, auto-backup SQLite harian (`03:00 WIB`), dan **42/42 automated tests** (unit, integration, & security).
+- **Plane Task & Deadline Reminder:** Otomatis memantau proyek Plane untuk tugas yang sedang **In Progress / Start** dan **deadline mepet** (`Overdue`, `H-0`, `H-1`, `H-2`), lengkap dengan ringkasan di Morning Briefing (`08:50 WIB`), pengingat terjadwal (`10:00` & `15:30 WIB`), serta `/plane`.
+- **Ketahanan Produksi:** Single-Instance PID Lock, event deduplication 5 menit, antrean per-user, code-block-safe message splitter, auto-backup SQLite harian (`03:00 WIB`), dan **44 automated tests** (unit, integration, & security).
 
 ---
 
 ## 🚀 Quickstart Paling Mudah (Klik 2× di Windows)
 
-1. Isi kredensial (Discord Token & Google AI Studio Key gratis) di `.env` — bisa lewat klik 2× **[Setup Daiwa.bat](./Setup%20Daiwa.bat)**.
+1. Isi kredensial (Discord Token, Google AI Studio Key gratis, dan opsional `PLANE_API_KEY`) di `.env` — bisa lewat **[Daiwa.cmd](./Daiwa.cmd)** (menu `5. Setup` atau `Daiwa.cmd setup`).
 2. Klik 2× **[Jalankan Daiwa.bat](./Jalankan%20Daiwa.bat)** (tampil console log) atau **[Jalankan Daiwa (Silent).vbs](./Jalankan%20Daiwa%20(Silent).vbs)** (jalan di background tanpa jendela taskbar; matikan lewat `/config shutdown` atau `Daiwa.cmd stop`).
 3. Jika `owner_id` di `config/permissions.yaml` masih kosong, ketik **`/config claim-owner`** sekali saja di Discord.
 
-*(Tersedia juga **[Daiwa.cmd](./Daiwa.cmd)** untuk Control Center menu Aktif/Dev/Stop/Deploy, serta **[Update Command Discord.bat](./Update%20Command%20Discord.bat)** untuk sinkronisasi slash commands.)*
+*(Seluruh kontrol — Aktif, Dev, Stop, Deploy Command, dan Setup — terpusat rapi di **[Daiwa.cmd](./Daiwa.cmd)**.)*
 
 ### Quickstart via Terminal / Docker 24/7
 ```powershell
@@ -71,7 +72,7 @@ docker compose up -d --build
 
 ---
 
-## 📋 Daftar 16 Slash Commands
+## 📋 Daftar 17 Slash Commands
 
 | Command | Akses | Fungsi |
 |---|---|---|
@@ -87,6 +88,7 @@ docker compose up -d --build
 | `/design brief \| concept \| critique \| prompt \| copy \| generate \| specs` | Trusted+ | Creative & Graphic Design Studio (brief, palet Hex, critique Vision, generate gambar gratis, spek kanvas & WCAG) |
 | `/copy announcement \| ads \| product \| humanize \| skills` | Trusted+ | Kyou Copywriting & Humanizer Studio berbasis folder `skills/` |
 | `/d2d status \| login \| verify \| tasks \| team \| add \| submit` | Owner | Akses D2D Multimedia & pelaporan otomatis jendela **09:00–09:29 WIB** |
+| `/plane status \| started \| deadlines \| all` | Owner | Cek & pengingat tugas Plane yang sedang **Start** & **Deadline Mepet** (`10:00` & `15:30 WIB`) |
 | `/drive search \| recent \| send \| status` | Owner | Cari file di Google Drive pribadi & kirim ke DM atau channel server Discord |
 | `/summarize [text \| url \| file]` | Trusted+ | Ringkas cepat teks panjang, tautan web, gambar (Vision), atau file teks |
 | `/recap [count]` | Trusted+ | Rangkum diskusi terbaru di channel/thread |
@@ -96,7 +98,7 @@ docker compose up -d --build
 
 ## ⚙️ Konfigurasi Tanpa Sentuh Kode (`config/`)
 - `config/persona.yaml` — Nama, sapaan, `tsundere_level` (`1–5`), bahasa, warna embed, catchphrases.
-- `config/rhythm.yaml` — Jam kerja (`09:00–19:00 WIB`), jadwal harian/mingguan, jendela D2D (`09:00–09:29 WIB`), preset blok fokus, quiet hours.
+- `config/rhythm.yaml` — Jam kerja (`09:00–19:00 WIB`), jadwal harian/mingguan, jendela D2D (`09:00–09:29 WIB`), jadwal pengingat Plane (`10:00` & `15:30 WIB`), preset blok fokus, quiet hours.
 - `config/models.yaml` — Urutan fallback model gratis untuk `chat_agent`, `coding_architect`, `creative_studio`, `fast_classify`, `vision_media`, dan `audio_stt`.
 - `config/permissions.yaml` — `owner_id`, `trusted_user_ids` / `trusted_role_ids`, rate limits, `workspace` sandbox, dan `google_drive`.
 
@@ -104,5 +106,5 @@ docker compose up -d --build
 - `npm run typecheck` — Validasi TypeScript strict (`tsc --noEmit`)
 - `npm run lint` / `npm run lint:fix` — Cek & format dengan Biome
 - `npm run build` — Compile TypeScript ke `dist/`
-- `npm test` — Jalankan seluruh 42 unit, integration, & security test (Vitest)
+- `npm test` — Jalankan seluruh 44 unit, integration, & security test (Vitest)
 - `npm run db:backup` — Buat snapshot backup SQLite manual ke `data/backups/`

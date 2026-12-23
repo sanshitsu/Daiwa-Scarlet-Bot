@@ -31,6 +31,9 @@ export const envSchema = z.object({
   // D2D Multimedia Cloud (opsional — bisa juga login lewat /d2d login + OTP Discord)
   D2D_BEARER_TOKEN: optionalString,
 
+  // Plane Task Tracking (opsional — untuk pengingat tugas started & deadline mepet)
+  PLANE_API_KEY: optionalString,
+
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']).default('info'),
   HEALTH_PORT: z

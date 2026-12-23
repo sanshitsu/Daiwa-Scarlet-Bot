@@ -55,6 +55,7 @@ async function main(): Promise<void> {
     container.relayRepo,
     container.memoriesRepo,
     container.d2dMultimedia,
+    container.plane,
     container.logger,
   );
   if (client.isReady()) {

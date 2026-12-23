@@ -14,6 +14,7 @@ import type { RhythmRepository } from '../db/repositories/rhythm.repo.js';
 import type { TasksRepository } from '../db/repositories/tasks.repo.js';
 import type { D2dMultimediaService } from '../integrations/d2d-multimedia.js';
 import type { GoogleDriveService } from '../integrations/google-drive.js';
+import type { PlaneService } from '../integrations/plane.js';
 import type { MemoryLearner } from '../memory/learner.js';
 import type { MemoryManager } from '../memory/manager.js';
 import type { RhythmScheduler } from '../rhythm/scheduler.js';
@@ -45,6 +46,7 @@ export interface AppContainer {
   patchStore: PatchProposalStore;
   googleDrive: GoogleDriveService;
   d2dMultimedia: D2dMultimediaService;
+  plane: PlaneService;
   skillRegistry: SkillRegistry;
   imageGenerator: FreeImageGenerator;
   scheduler?: RhythmScheduler;

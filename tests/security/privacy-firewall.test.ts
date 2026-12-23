@@ -20,6 +20,7 @@ import { RhythmRepository } from '../../src/db/repositories/rhythm.repo.js';
 import { TasksRepository } from '../../src/db/repositories/tasks.repo.js';
 import { D2dMultimediaService } from '../../src/integrations/d2d-multimedia.js';
 import { GoogleDriveService } from '../../src/integrations/google-drive.js';
+import { PlaneService } from '../../src/integrations/plane.js';
 import { evaluatePrivacyPolicy } from '../../src/memory/firewall.js';
 import { MemoryManager } from '../../src/memory/manager.js';
 import { RhythmStateMachine } from '../../src/rhythm/state-machine.js';
@@ -147,6 +148,7 @@ describe('Hard Privacy Firewall (Zero-Leakage Enforcement)', () => {
         patchStore: new PatchProposalStore(),
         googleDrive: new GoogleDriveService(env),
         d2dMultimedia: new D2dMultimediaService(configManager, rhythmRepo),
+        plane: new PlaneService(configManager),
         skillRegistry: new SkillRegistry(),
         imageGenerator: new FreeImageGenerator(
           new KeyPoolManager([]),
@@ -161,6 +163,8 @@ describe('Hard Privacy Firewall (Zero-Leakage Enforcement)', () => {
       expect(guestToolNames).not.toContain('gdrive_send_file');
       expect(guestToolNames).not.toContain('d2d_submit_report');
       expect(guestToolNames).not.toContain('d2d_get_my_tasks');
+      expect(guestToolNames).not.toContain('plane_get_started_and_deadlines');
+      expect(guestToolNames).not.toContain('plane_list_all_my_tasks');
       expect(guestToolNames).toContain('datetime_info');
 
       // Simulasi OWNER di DM privat HARUS bisa mengakses memori privat + tool privat

@@ -17,6 +17,7 @@ import {
 } from '../db/repositories/index.js';
 import { D2dMultimediaService } from '../integrations/d2d-multimedia.js';
 import { GoogleDriveService } from '../integrations/google-drive.js';
+import { PlaneService } from '../integrations/plane.js';
 import { MemoryLearner } from '../memory/learner.js';
 import { MemoryManager } from '../memory/manager.js';
 import { RhythmStateMachine } from '../rhythm/state-machine.js';
@@ -66,6 +67,7 @@ export async function createAppContainer(env: EnvConfig): Promise<AppContainer> 
   const d2dMultimedia = new D2dMultimediaService(configManager, rhythmRepo, {
     envToken: env.D2D_BEARER_TOKEN,
   });
+  const plane = new PlaneService(configManager, env.PLANE_API_KEY);
   const skillRegistry = new SkillRegistry();
   const imageGenerator = new FreeImageGenerator(providerFactory.getGoogleKeyPool(), logger);
 
@@ -91,6 +93,7 @@ export async function createAppContainer(env: EnvConfig): Promise<AppContainer> 
     patchStore,
     googleDrive,
     d2dMultimedia,
+    plane,
     skillRegistry,
     imageGenerator,
   };

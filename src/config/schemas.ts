@@ -103,6 +103,25 @@ export const rhythmConfigSchema = z.object({
       },
       auto_submit: true,
     }),
+  plane: z
+    .object({
+      enabled: z.boolean().default(true),
+      base_url: z.string().url().default('https://api.plane.so'),
+      workspace_slug: z.string().min(1).default('kyou'),
+      project_id: z.string().min(1).default('1ce6d796-a7d8-4e8a-b0c8-85e59e32741f'),
+      user_id: z.string().trim().default(''),
+      urgent_days_threshold: z.number().int().min(0).max(14).default(2),
+      reminder_times: z.array(timeHHMM).default(['10:00', '15:30']),
+    })
+    .default({
+      enabled: true,
+      base_url: 'https://api.plane.so',
+      workspace_slug: 'kyou',
+      project_id: '1ce6d796-a7d8-4e8a-b0c8-85e59e32741f',
+      user_id: '',
+      urgent_days_threshold: 2,
+      reminder_times: ['10:00', '15:30'],
+    }),
 });
 
 const modelEntrySchema = z.object({

@@ -119,6 +119,7 @@ export const devCommand: SlashCommand = {
       patchStore: container.patchStore,
       googleDrive: container.googleDrive,
       d2dMultimedia: container.d2dMultimedia,
+      plane: container.plane,
       skillRegistry: container.skillRegistry,
       imageGenerator: container.imageGenerator,
       onPatchProposed: (id) => proposedPatchIds.push(id),

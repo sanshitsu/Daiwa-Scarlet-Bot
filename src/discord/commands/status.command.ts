@@ -78,8 +78,8 @@ export const statusCommand: SlashCommand = {
         { name: '🤖 Kesehatan Provider AI', value: healthLines.join('\n'), inline: false },
         { name: '📊 Pemakaian AI Hari Ini', value: usageLines, inline: false },
         {
-          name: '⚡ Ritme, Drive, Skills & Sandbox',
-          value: `${focusText} • Jam Kerja: \`${cfg.rhythm.work_hours.start}–${cfg.rhythm.work_hours.end} WIB\` • Skills: **${container.skillRegistry.list().length}** • Google Drive: \`${container.googleDrive.isConfigured() ? container.googleDrive.getAuthMode() : 'belum diset'}\` • Sandbox: \`${cfg.permissions.workspace.enabled ? 'AKTIF' : 'NONAKTIF'}\``,
+          name: '⚡ Ritme, Integrasi & Sandbox',
+          value: `${focusText} • Jam Kerja: \`${cfg.rhythm.work_hours.start}–${cfg.rhythm.work_hours.end} WIB\` • Skills: **${container.skillRegistry.list().length}** • Plane: \`${container.plane.isConfigured() ? 'AKTIF' : 'belum diset'}\` • Google Drive: \`${container.googleDrive.isConfigured() ? container.googleDrive.getAuthMode() : 'belum diset'}\` • Sandbox: \`${cfg.permissions.workspace.enabled ? 'AKTIF' : 'NONAKTIF'}\``,
           inline: false,
         },
       );

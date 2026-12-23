@@ -9,6 +9,7 @@ import type { TasksRepository } from '../db/repositories/tasks.repo.js';
 import type { UserRole } from '../discord/guard.js';
 import type { D2dMultimediaService } from '../integrations/d2d-multimedia.js';
 import type { GoogleDriveService } from '../integrations/google-drive.js';
+import type { PlaneService } from '../integrations/plane.js';
 import type { PrivacyPolicy } from '../memory/firewall.js';
 import type { RhythmStateMachine } from '../rhythm/state-machine.js';
 import type { SkillRegistry } from '../skills/loader.js';
@@ -31,6 +32,7 @@ export interface ToolExecutionContext {
   patchStore: PatchProposalStore;
   googleDrive: GoogleDriveService;
   d2dMultimedia: D2dMultimediaService;
+  plane: PlaneService;
   skillRegistry: SkillRegistry;
   imageGenerator: FreeImageGenerator;
   onPatchProposed?: (patchId: string) => void;

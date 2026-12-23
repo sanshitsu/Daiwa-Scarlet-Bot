@@ -48,3 +48,15 @@ d2d_multimedia:
     auto_submit_time: "09:15"
     final_guard_time: "09:25"
   auto_submit: true
+
+# Integrasi Plane (Pengingat tugas sedang Start & Deadline Mepet)
+plane:
+  enabled: true
+  base_url: "https://api.plane.so"
+  workspace_slug: "kyou"
+  project_id: "1ce6d796-a7d8-4e8a-b0c8-85e59e32741f"
+  user_id: "8908aa01-91cc-4dd9-a1ec-21582a6f080d"
+  urgent_days_threshold: 2 # Overdue, H-0 (hari ini), H-1 (besok), H-2
+  reminder_times:
+    - "10:00"
+    - "15:30"

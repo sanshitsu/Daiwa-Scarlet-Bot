@@ -26,12 +26,13 @@ async function main(): Promise<void> {
     console.log('1. Aktif  | Jalankan bot normal');
     console.log('2. Dev    | Jalankan mode watch (auto-reload kode)');
     console.log('3. Stop   | Hentikan instans bot yang berjalan');
-    console.log('4. Deploy | Daftarkan ulang Slash Commands & Context Menu');
-    console.log('5. Exit   | Tutup menu');
+    console.log('4. Deploy | Daftarkan ulang Slash Commands Discord');
+    console.log('5. Setup  | Wizard pengisian kredensial .env');
+    console.log('6. Exit   | Tutup menu');
 
     let running = true;
     while (running) {
-      const choice = (await rl.question('\nPilih menu [1-5]: ')).trim();
+      const choice = (await rl.question('\nPilih menu [1-6]: ')).trim();
       switch (choice) {
         case '1':
           if (activeChild) {
@@ -56,11 +57,14 @@ async function main(): Promise<void> {
           runNpmScript('deploy-commands');
           break;
         case '5':
+          runNpmScript('setup');
+          break;
+        case '6':
           activeChild?.kill();
           running = false;
           break;
         default:
-          console.log('Pilihan tidak dikenal, masukkan angka 1 sampai 5.');
+          console.log('Pilihan tidak dikenal, masukkan angka 1 sampai 6.');
       }
     }
   } finally {

@@ -8,6 +8,7 @@ import { focusCommand } from './focus.command.js';
 import { inboxCommand } from './inbox.command.js';
 import { memoryCommand } from './memory.command.js';
 import { noteCommand } from './note.command.js';
+import { planeCommand } from './plane.command.js';
 import { recapCommand } from './recap.command.js';
 import { remindCommand } from './remind.command.js';
 import { rhythmCommand } from './rhythm.command.js';
@@ -29,6 +30,7 @@ export const commands: SlashCommand[] = [
   designCommand,
   copyCommand,
   d2dCommand,
+  planeCommand,
   driveCommand,
   summarizeCommand,
   recapCommand,

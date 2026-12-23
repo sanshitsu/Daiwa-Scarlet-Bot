@@ -16,12 +16,14 @@ import type { RemindersRepository } from '../db/repositories/reminders.repo.js';
 import type { RhythmRepository } from '../db/repositories/rhythm.repo.js';
 import type { TasksRepository } from '../db/repositories/tasks.repo.js';
 import { formatD2dTaskList } from '../discord/commands/d2d.command.js';
+import { formatPlaneTaskLines } from '../discord/commands/plane.command.js';
 import { createDaiwaEmbed } from '../discord/formatter.js';
 import {
   type D2dMultimediaService,
   getLocalDateKey,
   isWithinD2dReportWindow,
 } from '../integrations/d2d-multimedia.js';
+import type { PlaneService } from '../integrations/plane.js';
 import {
   buildFocusCompletedMessage,
   buildMiddayCheckMessage,
@@ -71,6 +73,7 @@ export class RhythmScheduler {
     private readonly relayRepo: RelayRepository,
     private readonly memoriesRepo: MemoriesRepository,
     private readonly d2dMultimedia: D2dMultimediaService,
+    private readonly plane: PlaneService,
     private readonly logger: Logger,
   ) {}
 
@@ -120,6 +123,17 @@ export class RhythmScheduler {
           void this.dispatchD2dAutoReport(true);
         }),
       );
+    }
+
+    // Jadwal pengingat tugas Plane (Sedang Start & Deadline Mepet)
+    if (cfg.rhythm.plane.enabled && this.plane.isConfigured()) {
+      for (const hhmm of cfg.rhythm.plane.reminder_times) {
+        this.jobs.push(
+          new Cron(hhmmToCron(hhmm, cfg.rhythm.work_days), { timezone: tz }, () => {
+            void this.dispatchPlaneDeadlineReminder();
+          }),
+        );
+      }
     }
 
     this.tickTimer = setInterval(() => void this.tick(), 30_000);
@@ -191,6 +205,32 @@ export class RhythmScheduler {
       unreadRelayCount: unread.length,
       preset: cfg.rhythm.focus_defaults.preset,
     });
+
+    if (cfg.rhythm.plane.enabled && this.plane.isConfigured()) {
+      try {
+        const planeSummary = await this.plane.getSummary({ forceRefresh: true });
+        if (planeSummary.started.length > 0 || planeSummary.urgentDeadlines.length > 0) {
+          const lines: string[] = [];
+          if (planeSummary.urgentDeadlines.length > 0) {
+            lines.push(
+              `**Deadline Mepet (${planeSummary.urgentDeadlines.length}):**\n${formatPlaneTaskLines(planeSummary.urgentDeadlines, 3)}`,
+            );
+          }
+          if (planeSummary.started.length > 0) {
+            lines.push(
+              `**Sedang Start (${planeSummary.started.length}):**\n${formatPlaneTaskLines(planeSummary.started, 3)}`,
+            );
+          }
+          msg.embed.addFields({
+            name: '📌 Ringkasan Plane Pagi Ini',
+            value: lines.join('\n').slice(0, 1020),
+            inline: false,
+          });
+        }
+      } catch (err) {
+        this.logger.warn({ err }, 'Plane summary gagal dimuat saat Morning Briefing');
+      }
+    }
 
     await this.sendToOwner({ embeds: [msg.embed], components: msg.components });
   }
@@ -373,6 +413,40 @@ export class RhythmScheduler {
           `Aku belum bisa mengirim D2D otomatis ke Cloud: ${res.error}\nJalankan \`/d2d login\` sekali saja supaya besok bisa auto-submit lancar!${fallbackText}`,
         );
       await this.sendToOwner({ embeds: [embed] });
+    }
+  }
+
+  public async dispatchPlaneDeadlineReminder(): Promise<void> {
+    const cfg = this.configManager.get();
+    if (!cfg.rhythm.plane.enabled || !this.plane.isConfigured() || this.stateMachine.isPaused()) {
+      return;
+    }
+    if (isWithinQuietHours(cfg.rhythm)) return;
+
+    try {
+      const summary = await this.plane.getSummary({ forceRefresh: true });
+      if (summary.started.length === 0 && summary.urgentDeadlines.length === 0) return;
+
+      const embed = createDaiwaEmbed(cfg.persona, summary.urgentDeadlines.length > 0)
+        .setTitle('📌 Pengingat Plane — Tugas Sedang Start & Deadline Mepet')
+        .setDescription(
+          `Hei **${cfg.persona.owner_nickname}**! Jangan sampai ada yang terlewat di Plane — ini update tugasmu yang sedang berjalan & deadlinenya mepet:`,
+        )
+        .addFields(
+          {
+            name: `🚀 Sedang Start (${summary.started.length})`,
+            value: formatPlaneTaskLines(summary.started, 6).slice(0, 1000),
+            inline: false,
+          },
+          {
+            name: `🔥 Deadline Mepet / Overdue (${summary.urgentDeadlines.length})`,
+            value: formatPlaneTaskLines(summary.urgentDeadlines, 6).slice(0, 1000),
+            inline: false,
+          },
+        );
+      await this.sendToOwner({ embeds: [embed] });
+    } catch (err) {
+      this.logger.warn({ err }, 'Gagal mengambil pengingat tugas Plane terjadwal');
     }
   }
 

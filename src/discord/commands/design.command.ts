@@ -293,6 +293,7 @@ export const designCommand: SlashCommand = {
       patchStore: container.patchStore,
       googleDrive: container.googleDrive,
       d2dMultimedia: container.d2dMultimedia,
+      plane: container.plane,
       skillRegistry: container.skillRegistry,
       imageGenerator: container.imageGenerator,
       deliverFileToDiscord: (params) =>

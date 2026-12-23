@@ -18,6 +18,8 @@ Daiwa Scarlet/
 ├── skills/                    # Folder SKILL.md (Kyou copywriting, humanizer — auto-load & /config reload)
 ├── scripts/                   # Skrip CLI operasional (tidak boleh di-import dari src/)
 │   ├── setup.ts               # Wizard setup interaktif (.env + YAML)
+│   ├── manage.ts              # Control Center interaktif (Aktif/Dev/Stop/Deploy/Setup)
+│   ├── stop.ts                # Menghentikan instans bot via PID lock
 │   ├── deploy-commands.ts     # Sinkronisasi Slash Commands ke Discord API
 │   └── backup-db.ts           # CLI backup manual SQLite
 ├── src/
@@ -26,7 +28,7 @@ Daiwa Scarlet/
 │   ├── core/                  # Bootstrap DI container, logger (redaction), custom errors
 │   ├── db/                    # Drizzle schema, SQLite client, backup, & repositories/
 │   ├── ai/                    # Multi-provider LLM Router, Circuit Breaker, Quota, Vision/STT
-│   ├── integrations/          # Klien layanan eksternal (Google Drive API v3)
+│   ├── integrations/          # Klien eksternal (Google Drive API v3, D2D Multimedia, Plane API)
 │   ├── persona/               # Mood state evaluator, dynamic system prompt compiler, templates
 │   ├── memory/                # Hard Privacy Firewall, 3-Layer Memory Manager, MemoryLearner
 │   ├── rhythm/                # State Machine blok fokus, Croner scheduler, Weekly Analytics
