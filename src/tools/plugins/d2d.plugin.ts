@@ -6,9 +6,9 @@ export const d2dTools: DaiwaToolDefinition[] = [
   {
     name: 'd2d_get_my_tasks',
     description:
-      'Ambil daftar task D2D Multimedia milik Owner (Valdo) hari ini beserta status submit, kehadiran, dan deadline.',
+      'Ambil daftar task D2D Multimedia milik Owner (Valdo) hari ini beserta status submit, kehadiran, dan deadline. WAJIB dipanggil setiap kali Owner menanyakan "task apa hari ini", "cek D2D", atau progres kerja harian.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({}),
     async execute(_raw, ctx) {
       const ws = await ctx.d2dMultimedia.getWorkspace();
@@ -36,7 +36,7 @@ export const d2dTools: DaiwaToolDefinition[] = [
     description:
       'Lihat ringkasan status submit D2D seluruh anggota Divisi Multimedia hari ini (Owner adalah Co-Leader).',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({}),
     async execute(_raw, ctx) {
       const ws = await ctx.d2dMultimedia.getWorkspace();
@@ -62,7 +62,7 @@ export const d2dTools: DaiwaToolDefinition[] = [
     name: 'd2d_add_task',
     description: 'Tambahkan task baru ke D2D Multimedia Cloud milik Owner.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       title: z.string().min(2).max(180),
       category: z.string().max(60).default('D2D / Umum'),
@@ -86,7 +86,7 @@ export const d2dTools: DaiwaToolDefinition[] = [
     description:
       'Ubah status sebuah task di D2D Multimedia milik Owner berdasarkan ID atau potongan judul task.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       query: z.string().min(2).describe('ID task atau potongan judul task D2D'),
       status: z.enum(['Plan', 'On Progress', 'Blocker', 'Done']),
@@ -102,7 +102,7 @@ export const d2dTools: DaiwaToolDefinition[] = [
     description:
       'Laporkan / kirim laporan D2D Multimedia milik Owner (Valdo) ke D2D Cloud (menerbitkan embed resmi ke channel D2D).',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({}),
     async execute(_raw, ctx) {
       return ctx.d2dMultimedia.submitReport();

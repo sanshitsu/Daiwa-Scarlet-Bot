@@ -167,6 +167,45 @@ describe('Hard Privacy Firewall (Zero-Leakage Enforcement)', () => {
       expect(guestToolNames).not.toContain('plane_list_all_my_tasks');
       expect(guestToolNames).toContain('datetime_info');
 
+      // Simulasi OWNER di channel server: BOLEH cek task Plane, D2D Multimedia, dan Task lokal,
+      // tetapi catatan privat (owner_private), inbox, & workspace file tetap terkunci di DM!
+      const ownerPublicPolicy = evaluatePrivacyPolicy({
+        userId: 'owner-999',
+        userRole: 'OWNER',
+        isDM: false,
+        channelId: 'ch-public',
+        permissions: basePermissions,
+      });
+      const ownerPublicTools = getAllowedToolDefinitions({
+        userId: 'owner-999',
+        userDisplayName: 'Valdo',
+        userRole: 'OWNER',
+        channelId: 'ch-public',
+        conversationId: 'ch-public',
+        policy: ownerPublicPolicy,
+        configManager,
+        tasksRepo,
+        remindersRepo,
+        rhythmRepo,
+        memoriesRepo,
+        relayRepo,
+        rhythmState,
+        patchStore: new PatchProposalStore(),
+        googleDrive: new GoogleDriveService(env),
+        d2dMultimedia: new D2dMultimediaService(configManager, rhythmRepo),
+        plane: new PlaneService(configManager),
+        skillRegistry: new SkillRegistry(),
+        imageGenerator: new FreeImageGenerator(
+          new KeyPoolManager([]),
+          createLogger({ level: 'silent', isDev: false }),
+        ),
+      }).map((t) => t.name);
+      expect(ownerPublicTools).toContain('plane_get_started_and_deadlines');
+      expect(ownerPublicTools).toContain('d2d_get_my_tasks');
+      expect(ownerPublicTools).toContain('list_tasks');
+      expect(ownerPublicTools).not.toContain('read_inbox');
+      expect(ownerPublicTools).not.toContain('read_project_file');
+
       // Simulasi OWNER di DM privat HARUS bisa mengakses memori privat + tool privat
       const ownerPolicy = evaluatePrivacyPolicy({
         userId: 'owner-999',

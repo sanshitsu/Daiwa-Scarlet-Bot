@@ -7,7 +7,7 @@ export const taskTools: DaiwaToolDefinition[] = [
     description:
       'Buat tugas baru untuk Owner. Gunakan ketika Owner meminta mencatat pekerjaan, to-do, atau target harian (MIT).',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       title: z.string().min(1).max(200),
       description: z.string().max(1000).optional(),
@@ -36,9 +36,9 @@ export const taskTools: DaiwaToolDefinition[] = [
   },
   {
     name: 'list_tasks',
-    description: 'Lihat daftar tugas Owner yang masih terbuka (TODO / IN_PROGRESS).',
+    description: 'Lihat daftar tugas lokal Owner yang masih terbuka (TODO / IN_PROGRESS).',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       limit: z.number().int().min(1).max(30).default(15),
     }),
@@ -52,7 +52,7 @@ export const taskTools: DaiwaToolDefinition[] = [
     name: 'complete_task',
     description: 'Tandai tugas Owner sebagai selesai (DONE) berdasarkan ID tugas.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       taskId: z.number().int().positive(),
     }),
@@ -67,7 +67,7 @@ export const taskTools: DaiwaToolDefinition[] = [
     name: 'reschedule_task',
     description: 'Ubah deadline tugas Owner berdasarkan ID tugas.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       taskId: z.number().int().positive(),
       dueIso: z.string().describe('Waktu deadline baru dalam ISO-8601'),

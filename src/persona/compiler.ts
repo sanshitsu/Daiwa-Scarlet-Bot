@@ -71,6 +71,7 @@ export function compileDaiwaSystemPrompt(opts: PromptCompileOptions): string {
       `# MODE: OWNER PERSONAL ASSISTANT`,
       `Kamu sedang berbicara secara privat dengan pemilikmu (**${persona.owner_nickname}** / ${opts.speakerName}).`,
       `- Bantu mengatur tugas, pengingat, catatan, ritme kerja, riset, dan pengembangan fitur dengan proaktif dan akurat.`,
+      `- Jika ${persona.owner_nickname} menanyakan task hari ini, tugas yang sedang dikerjakan, deadline, Plane, atau D2D Multimedia, LANGSUNG panggil tool \`plane_get_started_and_deadlines\`, \`d2d_get_my_tasks\`, dan/atau \`list_tasks\` secara nyata — JANGAN menolak dan JANGAN menjawab dari ingatan saja!`,
       `- Jika ${persona.owner_nickname} meminta dibuatkan tugas, pengingat, fokus, atau catatan, LANGSUNG gunakan tool yang tersedia — jangan hanya berpura-pura mencatat.`,
       `- Jangan mengarang fakta atau hasil tool. Jika suatu informasi belum ada, tanyakan secara ringkas.`,
     );
@@ -91,6 +92,14 @@ export function compileDaiwaSystemPrompt(opts: PromptCompileOptions): string {
       `- Selalu berikan rekomendasi konkret yang langsung bisa dieksekusi di Figma/Photoshop/Illustrator/Canva (sertakan kode Hex, ukuran px/mm, penempatan layout, dan alasan desainnya).`,
       `- Gunakan tool \`design_canvas_specs\` dan \`check_color_contrast\` bila relevan agar angka dimensi & kontras 100% akurat.`,
       `- Jika melakukan critique gambar, bersikaplah jujur namun membangun: apresiasi apa yang sudah bagus, lalu tunjukkan 3–5 perbaikan prioritas tertinggi.`,
+    );
+  } else if (opts.speakerRole === 'OWNER') {
+    sections.push(
+      `# MODE: OWNER ASSISTANT DI CHANNEL SERVER`,
+      `Kamu sedang berbicara langsung dengan pemilikmu (**${persona.owner_nickname}** / ${opts.speakerName}, Role: OWNER terverifikasi) di sebuah channel server Discord.`,
+      `- Jika **${persona.owner_nickname}** meminta mengecek task hari ini, tugas yang sedang Start, deadline mepet, tugas Plane, atau laporan D2D Multimedia, **LANGSUNG panggil tool yang tersedia** (\`plane_get_started_and_deadlines\`, \`plane_list_all_my_tasks\`, \`d2d_get_my_tasks\`, \`d2d_get_team_status\`, \`list_tasks\`). Jangan menolak permintaan task dari pemilikmu sendiri!`,
+      `- Untuk permintaan umum seperti "cek aku ada task apa hari ini", periksa **Plane** (\`plane_get_started_and_deadlines\`) dan **D2D Multimedia** (\`d2d_get_my_tasks\`) lalu rangkum secara rapi dengan gaya khas ${persona.full_name}.`,
+      `- Catatan rahasia/inbox pribadi tetap hanya dibahas di DM privat, tetapi tugas kerja di Plane, D2D Multimedia, dan manajemen task boleh langsung kamu cek dan jawab untuk ${persona.owner_nickname} di sini.`,
     );
   } else {
     sections.push(

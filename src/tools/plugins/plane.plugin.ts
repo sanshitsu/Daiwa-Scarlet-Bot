@@ -6,9 +6,9 @@ export const planeTools: DaiwaToolDefinition[] = [
   {
     name: 'plane_get_started_and_deadlines',
     description:
-      'Ambil daftar tugas Plane milik Owner yang sedang Start (In Progress) dan yang deadlinenya mepet (Overdue, H-0 hari ini, H-1, H-2). Gunakan setiap kali Owner menanyakan tugas Plane yang sedang dikerjakan atau deadline mepet.',
+      'Ambil daftar tugas Plane milik Owner yang sedang Start (In Progress / In Review) dan yang deadlinenya mepet (Overdue, H-0 hari ini, H-1, H-2). WAJIB dipanggil setiap kali Owner menanyakan "task apa hari ini", tugas aktif, tugas Plane, atau deadline mepet.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       forceRefresh: z.boolean().default(false),
     }),
@@ -46,7 +46,7 @@ export const planeTools: DaiwaToolDefinition[] = [
     name: 'plane_list_all_my_tasks',
     description: 'Lihat seluruh daftar tugas aktif (belum selesai) milik Owner di Plane.',
     requiredRole: 'OWNER',
-    requiresOwnerPrivate: true,
+    requiresOwnerPrivate: false,
     inputSchema: z.object({
       forceRefresh: z.boolean().default(false),
     }),
