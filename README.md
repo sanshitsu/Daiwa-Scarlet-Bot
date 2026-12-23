@@ -1,7 +1,5 @@
 # 🏁 Daiwa Scarlet — Personal AI Assistant, Creative Studio, Engineering Co-Pilot & Work-Rhythm Discord Bot
 
-![Status Sistem & Persona Daiwa Scarlet](./docs/screenshots/01-hero-status.png)
-
 Bot Discord asisten pribadi kelas profesional bergaya **Daiwa Scarlet** (*Umamusume: Pretty Derby*) berbasis **TypeScript strict**, **Multi-Provider AI Gratis** (dengan rotasi multi-key per-model & Circuit Breaker), **Hard Privacy Firewall** untuk interaksi multi-user, **Work-Rhythm Engine (09:00–19:00 WIB)**, **Plane Task & Deadline Reminder**, **D2D Multimedia Auto-Report (09:00–09:29 WIB)**, **Creative & Graphic Design Studio**, **Kyou Copywriting Skills**, **Engineering Co-Pilot**, **Continuous Learning Memory**, dan **Google Drive Integration**.
 
 Lihat dokumentasi lengkap:
@@ -9,35 +7,6 @@ Lihat dokumentasi lengkap:
 - Peta folder & panduan tambah fitur/plugin: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 - Panduan setup Google Drive: [docs/GOOGLE_DRIVE_SETUP.md](./docs/GOOGLE_DRIVE_SETUP.md)
 - Panduan hosting / VPS gratis 24/7: [HOSTING.md](./HOSTING.md)
-
----
-
-## 🖼️ Galeri Screenshot Fitur
-
-### 1. Work-Rhythm Engine (09:00–19:00 WIB)
-*Morning Briefing (08:50 WIB), blok fokus adaptif bertombol interaktif, Midday Lap Split (13:30 WIB), Evening Review (19:00 WIB), Bedtime Hard-Stop (23:00 WIB), & Weekly Race Report.*
-
-![Work-Rhythm Engine](./docs/screenshots/02-work-rhythm.png)
-
-### 2. D2D Multimedia Auto-Report (09:00–09:29 WIB)
-*Preview interaktif jam 09:00 WIB + Auto-Submit otomatis jam 09:15 WIB + Final Guard 09:25 WIB sebelum rekap tim 09:30 WIB.*
-
-![D2D Multimedia Auto-Report](./docs/screenshots/03-d2d-multimedia.png)
-
-### 3. Creative & Graphic Design Studio (`/design`)
-*Kalkulator kontras WCAG 2.1, cheat-sheet ukuran kanvas digital & print, konsep palet 60-30-10, Vision critique, dan generate gambar gratis (Gemini Image + Pollinations Flux).*
-
-![Creative & Graphic Design Studio](./docs/screenshots/04-creative-design.png)
-
-### 4. Kyou Copywriting & Humanizer Studio (`/copy`)
-*Memuat 4 skill resmi (`kyou-announcement-copywriting`, `kyou-ads-copywriting`, `kyou-product-copywriting`, `humanizer`) dengan Voice Guard & hot-reload.*
-
-![Kyou Copywriting Studio](./docs/screenshots/05-kyou-copywriting.png)
-
-### 5. Engineering Co-Pilot (`/dev`), Continuous Learning (`/memory`) & Google Drive (`/drive`)
-*Sandboxed workspace dengan Human-in-the-Loop Patch Approval, pembelajaran memori otomatis, serta pengambilan & ekspor file Google Drive langsung ke DM atau channel server.*
-
-![Engineering Co-Pilot & Google Drive](./docs/screenshots/06-dev-memory-drive.png)
 
 ---
 
