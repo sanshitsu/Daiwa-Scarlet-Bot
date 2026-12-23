@@ -1,0 +1,117 @@
+# Konfigurasi Multi-Provider AI Gratis (Zero-Cost Resilient Router)
+# Model Google sudah diuji langsung terhadap API key di .env (aktif & mendukung tool calling).
+
+embedding:
+  mode: "local_onnx" # local_onnx (0 kuota API) | google
+  model: "Xenova/all-MiniLM-L6-v2"
+
+circuit_breaker:
+  failure_threshold: 2
+  cooldown_seconds: 60
+
+profiles:
+  chat_agent:
+    timeout_ms: 35000
+    max_output_tokens: 1500
+    chain:
+      - provider: "google"
+        model: "gemini-3.5-flash-lite"
+        daily_request_budget: 1000
+        enabled: true
+      - provider: "google"
+        model: "gemini-3.1-flash-lite"
+        daily_request_budget: 1000
+        enabled: true
+      - provider: "groq"
+        model: "openai/gpt-oss-120b"
+        daily_request_budget: 200
+        enabled: true
+      - provider: "openrouter"
+        model: "openrouter/free"
+        daily_request_budget: 45
+        enabled: true
+      - provider: "ollama"
+        model: "qwen2.5:7b"
+        daily_request_budget: 99999
+        enabled: false
+
+  coding_architect:
+    timeout_ms: 50000
+    max_output_tokens: 4096
+    chain:
+      - provider: "google"
+        model: "gemini-3.5-flash-lite"
+        daily_request_budget: 800
+        enabled: true
+      - provider: "google"
+        model: "gemini-3.1-flash-lite"
+        daily_request_budget: 800
+        enabled: true
+      - provider: "groq"
+        model: "openai/gpt-oss-120b"
+        daily_request_budget: 150
+        enabled: true
+      - provider: "openrouter"
+        model: "openrouter/free"
+        daily_request_budget: 35
+        enabled: true
+      - provider: "ollama"
+        model: "qwen2.5-coder:7b"
+        daily_request_budget: 99999
+        enabled: false
+
+  creative_studio:
+    timeout_ms: 45000
+    max_output_tokens: 3000
+    chain:
+      - provider: "google"
+        model: "gemini-3.5-flash-lite"
+        daily_request_budget: 800
+        enabled: true
+      - provider: "google"
+        model: "gemini-3.1-flash-lite"
+        daily_request_budget: 800
+        enabled: true
+      - provider: "groq"
+        model: "openai/gpt-oss-120b"
+        daily_request_budget: 150
+        enabled: true
+      - provider: "openrouter"
+        model: "openrouter/free"
+        daily_request_budget: 35
+        enabled: true
+
+  fast_classify:
+    timeout_ms: 15000
+    max_output_tokens: 500
+    chain:
+      - provider: "google"
+        model: "gemini-3.1-flash-lite"
+        daily_request_budget: 1500
+        enabled: true
+      - provider: "groq"
+        model: "openai/gpt-oss-20b"
+        daily_request_budget: 400
+        enabled: true
+
+  vision_media:
+    timeout_ms: 40000
+    max_output_tokens: 1500
+    chain:
+      - provider: "google"
+        model: "gemini-3.5-flash-lite"
+        daily_request_budget: 500
+        enabled: true
+      - provider: "google"
+        model: "gemini-3.1-flash-lite"
+        daily_request_budget: 500
+        enabled: true
+      - provider: "openrouter"
+        model: "openrouter/free"
+        daily_request_budget: 20
+        enabled: true
+
+  audio_stt:
+    provider: "groq"
+    model: "whisper-large-v3-turbo"
+    enabled: true

@@ -1,0 +1,14 @@
+services:
+  daiwa-bot:
+    build: .
+    container_name: daiwa-scarlet-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:/app/data/daiwa.db
+    volumes:
+      - ./config:/app/config:ro
+      - ./skills:/app/skills:ro
+      - ./data:/app/data

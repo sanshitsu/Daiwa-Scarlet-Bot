@@ -1,0 +1,53 @@
+{
+  "name": "daiwa-scarlet-bot",
+  "version": "0.1.0",
+  "description": "DAIWA — Personal AI Assistant & Work-Rhythm Discord Bot (Daiwa Scarlet persona)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "stop": "tsx scripts/stop.ts",
+    "manage": "tsx scripts/manage.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "setup": "tsx scripts/setup.ts",
+    "deploy-commands": "tsx scripts/deploy-commands.ts",
+    "db:backup": "tsx scripts/backup-db.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.148",
+    "@ai-sdk/groq": "^4.0.101",
+    "@ai-sdk/openai-compatible": "^3.0.111",
+    "@libsql/client": "^0.15.15",
+    "ai": "^7.1.18",
+    "croner": "^9.1.0",
+    "discord.js": "^14.21.0",
+    "dotenv": "^17.2.0",
+    "drizzle-orm": "^0.44.2",
+    "google-auth-library": "^11.4.1",
+    "pino": "^9.7.0",
+    "yaml": "^2.8.0",
+    "zod": "^3.25.67"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.6",
+    "@types/node": "^22.15.30",
+    "drizzle-kit": "^0.31.1",
+    "pino-pretty": "^13.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}

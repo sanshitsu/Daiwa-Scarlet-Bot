@@ -1,0 +1,42 @@
+# Konfigurasi Hak Akses Multi-User (RBAC) & Rate Limiting
+# Isi owner_id dengan Discord User ID kamu (bisa lewat npm run setup).
+
+owner_id: "463834579799638056"
+owner_private_channel_id: ""
+
+trusted_user_ids: []
+trusted_role_ids: []
+
+channels:
+  auto_reply_channel_ids: []
+  blocked_channel_ids: []
+
+rate_limits:
+  owner:
+    max_requests: 60
+    window_seconds: 600
+  trusted:
+    max_requests: 15
+    window_seconds: 600
+  guest:
+    max_requests: 5
+    window_seconds: 600
+
+# Sandbox akses kode proyek untuk mode Engineering Co-Pilot (khusus OWNER)
+workspace:
+  enabled: false
+  allowed_roots:
+    - "D:\\Daiwa Scarlet"
+  allow_patch_proposals: true
+  blocked_patterns:
+    - ".env"
+    - ".env.*"
+    - "*.pem"
+    - "*.key"
+
+# Integrasi Google Drive (khusus OWNER — tidak bisa diakses TRUSTED/GUEST)
+google_drive:
+  enabled: true
+  max_upload_mb: 10 # Batas upload standar Discord = 10 MB (25/50 MB jika Nitro/Boost)
+  default_folder_id: "" # Opsional: batasi pencarian ke 1 folder ID tertentu
+  allowed_send_channel_ids: [] # Kosong = boleh kirim ke DM & semua channel yang tidak diblokir

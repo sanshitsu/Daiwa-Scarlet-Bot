@@ -1,0 +1,50 @@
+# Konfigurasi Work-Rhythm Engine ("Training Regimen")
+# Disesuaikan dengan jam kerja Owner: 09:00 - 19:00 WIB.
+
+timezone: "Asia/Jakarta"
+work_days:
+  - "MON"
+  - "TUE"
+  - "WED"
+  - "THU"
+  - "FRI"
+  - "SAT"
+
+work_hours:
+  start: "09:00"
+  end: "19:00"
+
+delivery_target: "OWNER_DM" # OWNER_DM | CHANNEL_ID (isi ID channel jika bukan DM)
+
+schedule:
+  morning_briefing: "08:50" # 10 menit sebelum jam kerja 09:00 WIB
+  midday_lap_split: "13:30" # Cek energi setelah jam istirahat siang
+  evening_review: "19:00" # Tepat di akhir jam kerja 19:00 WIB
+  bedtime_hard_stop: "23:00"
+  weekly_report: "SUN 19:00"
+
+quiet_hours:
+  enabled: true
+  start: "23:30"
+  end: "08:00"
+
+focus_defaults:
+  preset: "50-10" # 25-5 | 50-10 | 90-20
+  hydration_reminder_between_blocks: true
+  max_missed_nudges: 2
+  auto_enable_secretary_relay: true
+
+# Integrasi D2D Multimedia & Pelaporan Otomatis (09:00 - 09:29 WIB, sebelum rekap 09:30)
+d2d_multimedia:
+  enabled: true
+  cloud_url: "https://d2d-multimedia.altair-d2d.workers.dev"
+  member_name: "Valdo"
+  channel_id: "1577601054516838400"
+  local_fallback_path: "D:\\Altair\\data\\d2d-reports.json"
+  report_window:
+    start: "09:00"
+    end: "09:29"
+    preview_time: "09:00"
+    auto_submit_time: "09:15"
+    final_guard_time: "09:25"
+  auto_submit: true
