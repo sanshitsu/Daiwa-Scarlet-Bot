@@ -53,11 +53,12 @@ Lihat dokumentasi lengkap:
 
 ## 🚀 Quickstart Paling Mudah (Klik 2× di Windows)
 
-1. Isi kredensial (Discord Token, Google AI Studio Key gratis, dan opsional `PLANE_API_KEY`) di `.env` — bisa lewat **[Daiwa.cmd](./Daiwa.cmd)** (menu `5. Setup` atau `Daiwa.cmd setup`).
-2. Klik 2× **[Jalankan Daiwa.bat](./Jalankan%20Daiwa.bat)** (tampil console log) atau **[Jalankan Daiwa (Silent).vbs](./Jalankan%20Daiwa%20(Silent).vbs)** (jalan di background tanpa jendela taskbar; matikan lewat `/config shutdown` atau `Daiwa.cmd stop`).
-3. Jika `owner_id` di `config/permissions.yaml` masih kosong, ketik **`/config claim-owner`** sekali saja di Discord.
+1. Isi kredensial (Discord Token, Google AI Studio Key gratis, dan opsional `PLANE_API_KEY`) di `.env` — bisa lewat **[Daiwa.cmd](./Daiwa.cmd)** (menu `6. Setup` atau `Daiwa.cmd setup`).
+2. Jalankan lewat **[Jalankan Daiwa.bat](./Jalankan%20Daiwa.bat)**, `npm start`, `Daiwa.cmd aktif`, atau **[Jalankan Daiwa (Silent).vbs](./Jalankan%20Daiwa%20(Silent).vbs)** — Daiwa otomatis berjalan sebagai **proses background detached** sehingga **aman jika jendela terminal ditutup (X), bot tetap aktif!**
+3. Untuk mematikan bot, jalankan **`Daiwa.cmd stop`**, **`npm run stop`**, atau ketik **`/config shutdown`** di Discord.
+4. Jika `owner_id` di `config/permissions.yaml` masih kosong, ketik **`/config claim-owner`** sekali saja di Discord.
 
-*(Seluruh kontrol — Aktif, Dev, Stop, Deploy Command, dan Setup — terpusat rapi di **[Daiwa.cmd](./Daiwa.cmd)**.)*
+*(Seluruh kontrol — Aktif, Dev, Stop, Status, Logs, Deploy Command, dan Setup — terpusat rapi di **[Daiwa.cmd](./Daiwa.cmd)**.)*
 
 ### Quickstart via Terminal / Docker 24/7
 ```powershell

@@ -25,12 +25,7 @@ if not exist "node_modules" (
   )
 )
 
-echo [INFO] Menyalakan Daiwa Scarlet...
-echo [INFO] Biarkan jendela ini tetap terbuka. Tekan Ctrl+C untuk mematikan bot.
+echo [INFO] Menyalakan Daiwa Scarlet di background (tahan close terminal)...
 echo.
 
-call npm start
-
-echo.
-echo [INFO] Daiwa Scarlet berhenti.
-pause
+call npm start -- --tail

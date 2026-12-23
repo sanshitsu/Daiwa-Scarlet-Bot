@@ -2,15 +2,10 @@ Set Fso = CreateObject("Scripting.FileSystemObject")
 Set WshShell = CreateObject("WScript.Shell")
 
 ScriptDirectory = Fso.GetParentFolderName(WScript.ScriptFullName)
-LogPath = Fso.BuildPath(ScriptDirectory, "data\daiwa-silent.log")
-DataDir = Fso.BuildPath(ScriptDirectory, "data")
-
-If Not Fso.FolderExists(DataDir) Then
-  Fso.CreateFolder(DataDir)
-End If
-
 WshShell.CurrentDirectory = ScriptDirectory
-Command = "cmd.exe /d /c npm start >> " & Chr(34) & LogPath & Chr(34) & " 2>&1"
+
+' Jalankan launcher detached agar Daiwa hidup di background dan tercatat rapi di data\daiwa.log
+Command = "cmd.exe /d /c npm start"
 
 On Error Resume Next
 WshShell.Run Command, 0, False

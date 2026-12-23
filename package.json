@@ -9,7 +9,10 @@
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "start": "tsx src/index.ts",
+    "start": "tsx scripts/start.ts",
+    "start:fg": "tsx src/index.ts",
+    "status": "tsx scripts/start.ts --status",
+    "logs": "tsx scripts/start.ts --tail-only",
     "stop": "tsx scripts/stop.ts",
     "manage": "tsx scripts/manage.ts",
     "build": "tsc",

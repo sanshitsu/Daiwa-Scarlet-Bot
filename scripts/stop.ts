@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   DEFAULT_PID_FILE,
   isPidAlive,
@@ -20,7 +22,10 @@ export function stopDaiwaBot(pidFile = DEFAULT_PID_FILE): boolean {
 
   try {
     process.kill(pid, 'SIGTERM');
-    console.log(`🛑 Sinyal berhenti dikirim ke Daiwa Scarlet (PID: ${pid}).`);
+    // Di Windows, TerminateProcess tidak menjalankan handler SIGTERM di proses anak,
+    // jadi bersihkan PID lock secara eksplisit agar startup berikutnya langsung mulus.
+    releaseSingleInstance({ pidFile, pid });
+    console.log(`🛑 Daiwa Scarlet (PID: ${pid}) berhasil dihentikan.`);
     return true;
   } catch (err) {
     console.error(
@@ -31,6 +36,10 @@ export function stopDaiwaBot(pidFile = DEFAULT_PID_FILE): boolean {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}`) {
+const entryArg = process.argv[1];
+const isDirectRun =
+  entryArg !== undefined && import.meta.url === pathToFileURL(resolve(entryArg)).href;
+
+if (isDirectRun) {
   stopDaiwaBot();
 }
