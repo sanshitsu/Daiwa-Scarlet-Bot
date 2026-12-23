@@ -64,6 +64,18 @@ describe('Continuous Learning Memory Engine (MemoryLearner)', () => {
 
       expect(res.skipped).toBe(true);
       expect(llmCalls).toBe(0);
+
+      // Pertanyaan rutin tanpa sinyal preferensi/koreksi juga harus di-skip agar hemat token
+      const routineRes = await learner.learnFromTurn({
+        userId: 'owner-1',
+        speakerName: 'Valdo',
+        conversationId: 'dm-1',
+        userMessage: 'coba cek aku ada task apa untuk hari ini',
+        assistantReply: 'Ini daftar task hari ini, Valdo!',
+        policy,
+      });
+      expect(routineRes.skipped).toBe(true);
+      expect(llmCalls).toBe(0);
     } finally {
       dbCtx.close();
     }

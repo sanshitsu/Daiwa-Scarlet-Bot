@@ -5,7 +5,7 @@ export const relayTools: DaiwaToolDefinition[] = [
   {
     name: 'leave_message_for_owner',
     description:
-      'Titipkan pesan dari lawan bicara untuk Owner (Trainer) ke Relay Inbox agar dibaca setelah sesi fokus/AFK selesai.',
+      'Titipkan pesan dari lawan bicara untuk Owner ke Relay Inbox agar dibaca setelah sesi fokus/AFK selesai.',
     requiredRole: 'TRUSTED',
     requiresOwnerPrivate: false,
     inputSchema: z.object({
@@ -20,10 +20,11 @@ export const relayTools: DaiwaToolDefinition[] = [
         summary: input.summary,
         rawMessage: input.rawMessage,
       });
+      const ownerName = ctx.configManager.get().persona.owner_nickname;
       return {
         ok: true,
         relayId: saved.id,
-        note: 'Pesan sudah dicatat rapi ke inbox Trainer.',
+        note: `Pesan sudah dicatat rapi ke inbox ${ownerName}.`,
       };
     },
   },

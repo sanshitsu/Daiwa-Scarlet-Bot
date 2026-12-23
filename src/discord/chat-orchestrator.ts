@@ -94,7 +94,7 @@ async function fetchLiveChannelContext(message: Message): Promise<string | null>
 
   try {
     const fetched = await message.channel.messages.fetch({
-      limit: 12,
+      limit: 6,
       before: message.id,
     });
     const ordered = [...fetched.values()].reverse();
@@ -105,7 +105,7 @@ async function fetchLiveChannelContext(message: Message): Promise<string | null>
           m.author.id === message.client.user?.id
             ? 'Daiwa (kamu)'
             : (m.member?.displayName ?? m.author.displayName ?? m.author.username);
-        return `[${authorLabel}]: ${m.content.replace(/\s+/g, ' ').slice(0, 260)}`;
+        return `[${authorLabel}]: ${m.content.replace(/\s+/g, ' ').slice(0, 160)}`;
       });
 
     return lines.length > 0 ? lines.join('\n') : null;
@@ -341,8 +341,8 @@ async function processIncomingMessage(
         ? container.skillRegistry.readReference(s.name, 'examples.md')
         : null;
       return [
-        `## SKILL: ${s.name}\n${s.body.slice(0, 12_000)}`,
-        refEx ? `### CONTOH (${s.name}/references/examples.md)\n${refEx.slice(0, 6000)}` : '',
+        `## SKILL: ${s.name}\n${s.body.slice(0, 5_500)}`,
+        refEx ? `### CONTOH (${s.name}/references/examples.md)\n${refEx.slice(0, 2_000)}` : '',
       ]
         .filter(Boolean)
         .join('\n\n');
@@ -446,7 +446,7 @@ async function processIncomingMessage(
       system: systemPrompt,
       messages: [...assembled.historyMessages, currentUserMessage],
       tools: Object.keys(tools).length > 0 ? tools : undefined,
-      maxSteps: 6,
+      maxSteps: interactionMode === 'coding_architect' ? 4 : 3,
     });
 
     const replyText = unwrapDiscordMentions(

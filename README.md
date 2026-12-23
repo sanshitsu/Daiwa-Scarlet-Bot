@@ -1,5 +1,7 @@
 # 🏁 Daiwa Scarlet — Personal AI Assistant, Creative Studio, Engineering Co-Pilot & Work-Rhythm Discord Bot
 
+![Status Sistem Daiwa Scarlet di Discord](./docs/screenshots/01-status-dashboard.png)
+
 Bot Discord asisten pribadi kelas profesional bergaya **Daiwa Scarlet** (*Umamusume: Pretty Derby*) berbasis **TypeScript strict**, **Multi-Provider AI Gratis** (dengan rotasi multi-key per-model & Circuit Breaker), **Hard Privacy Firewall** untuk interaksi multi-user, **Work-Rhythm Engine (09:00–19:00 WIB)**, **Plane Task & Deadline Reminder**, **D2D Multimedia Auto-Report (09:00–09:29 WIB)**, **Creative & Graphic Design Studio**, **Kyou Copywriting Skills**, **Engineering Co-Pilot**, **Continuous Learning Memory**, dan **Google Drive Integration**.
 
 Lihat dokumentasi lengkap:
@@ -7,6 +9,25 @@ Lihat dokumentasi lengkap:
 - Peta folder & panduan tambah fitur/plugin: [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
 - Panduan setup Google Drive: [docs/GOOGLE_DRIVE_SETUP.md](./docs/GOOGLE_DRIVE_SETUP.md)
 - Panduan hosting / VPS gratis 24/7: [HOSTING.md](./HOSTING.md)
+
+---
+
+## 🖼️ Screenshot Asli dari Discord
+
+### 1. Work-Rhythm Engine & Morning Briefing (08:50–19:00 WIB)
+*Morning Briefing dengan 3 Most Important Tasks (MIT), tombol fokus interaktif (`50m` / `25m`), Midday Lap Split, Evening Review, dan Bedtime Hard-Stop.*
+
+![Work-Rhythm Morning Briefing](./docs/screenshots/02-work-rhythm-briefing.png)
+
+### 2. Plane Task & Deadline Reminder (`/plane` & Auto-Alert 10:00 / 15:30 WIB)
+*Memantau proyek Plane secara real-time untuk tugas yang sedang **In Progress / Start** serta **Deadline Mepet** (`Overdue`, `H-0`, `H-1`, `H-2`).*
+
+![Plane Task & Deadline Reminder](./docs/screenshots/03-plane-deadlines.png)
+
+### 3. Creative Design Studio (`/design`) & Kyou Copywriting Skills (`/copy`)
+*Spek kanvas digital/cetak, cek kontras WCAG 2.1, generate gambar gratis, serta 4 skill copywriting & humanizer resmi.*
+
+![Creative Design & Kyou Copywriting Studio](./docs/screenshots/04-creative-kyou-studio.png)
 
 ---
 

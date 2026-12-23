@@ -19,6 +19,10 @@ const extractionPayloadSchema = z.object({
 const TRIVIAL_MESSAGE_REGEX =
   /^(ok|oke|okay|sip|siap|gas|thanks|makasih|terima kasih|thx|ya|iya|tidak|gak|nggak|haha+|wkwk+|lol|nice|mantap|halo|hai|hi|hello|pagi|malam|siang|sore|noted|done|👍|👌|🙏)+[.!?]*$/i;
 
+// Hemat token: jalankan ekstraksi memori background hanya bila ada sinyal fakta/preferensi/koreksi tahan lama
+const DURABLE_SIGNAL_REGEX =
+  /\b(ingat|catat|jangan|selalu|biasanya|suka|hobi|prefer|panggil|nama|kerja|jam kerja|jadwal|proyek|project|stack|aturan|lain kali|koreksi|pakai|gunakan|favorit|target)\b/i;
+
 export interface LearningTurnInput {
   userId: string;
   speakerName: string;
@@ -59,8 +63,10 @@ export class MemoryLearner {
 
   public shouldAnalyzeTurn(userMessage: string): boolean {
     const trimmed = userMessage.trim();
-    if (trimmed.length < 18) return false;
+    if (trimmed.length < 24) return false;
     if (TRIVIAL_MESSAGE_REGEX.test(trimmed)) return false;
+    // Skip obrolan/pertanyaan biasa tanpa sinyal preferensi/koreksi/fakta agar hemat kuota token AI gratis
+    if (!DURABLE_SIGNAL_REGEX.test(trimmed) && trimmed.length < 180) return false;
     return true;
   }
 
@@ -77,7 +83,7 @@ export class MemoryLearner {
     const systemPrompt = isOwnerPrivate
       ? [
           'Kamu adalah modul ekstraksi memori jangka panjang untuk asisten pribadi Daiwa.',
-          'Tugasmu: analisis percakapan Owner (Trainer) di bawah ini dan ekstrak HANYA informasi tahan lama yang berguna untuk dipelajari di masa depan.',
+          'Tugasmu: analisis percakapan Owner di bawah ini dan ekstrak HANYA informasi tahan lama yang berguna untuk dipelajari di masa depan.',
           'Kategori yang valid:',
           '- "preference": kebiasaan, gaya kerja, preferensi bahasa/coding, gaya komunikasi yang disukai.',
           '- "lesson": koreksi dari Owner ("jangan lakukan X", "lain kali pakai Y"), pelajaran dari debugging/kesalahan, aturan baru yang harus diingat.',

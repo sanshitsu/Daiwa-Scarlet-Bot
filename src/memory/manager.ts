@@ -47,26 +47,26 @@ export class MemoryManager {
 
     const recent = await this.conversationsRepo.getRecentMessages(
       params.conversationId,
-      params.windowSize ?? 10,
+      params.windowSize ?? 6,
     );
 
     const historyMessages: ModelMessage[] = recent
       .filter((m) => m.role === 'user' || m.role === 'assistant')
       .map((m) => ({
         role: m.role as 'user' | 'assistant',
-        content: m.content,
+        content: m.content.length > 450 ? `${m.content.slice(0, 450)}…` : m.content,
       }));
 
     // HARD PRIVACY FIREWALL: hanya membaca scope yang diizinkan policy
     const [coreMemories, matchedMemories] = await Promise.all([
       params.policy.isOwnerPrivateContext
-        ? this.memoriesRepo.getCoreLearnedMemories(params.policy.allowedReadScopes, 8)
+        ? this.memoriesRepo.getCoreLearnedMemories(params.policy.allowedReadScopes, 5)
         : Promise.resolve([]),
       this.memoriesRepo.searchScoped({
         query: params.userQuery,
         allowedScopes: params.policy.allowedReadScopes,
         conversationId: params.conversationId,
-        limit: 6,
+        limit: 3,
       }),
     ]);
 
@@ -114,10 +114,10 @@ export class MemoryManager {
   public async maybeCompressConversation(conversationId: string): Promise<void> {
     try {
       const count = await this.conversationsRepo.countMessages(conversationId);
-      if (count < 16 || count % 12 !== 0) return;
+      if (count < 20 || count % 20 !== 0) return;
 
-      const recent = await this.conversationsRepo.getRecentMessages(conversationId, 14);
-      const transcript = recent.map((m) => `${m.role}: ${m.content.slice(0, 300)}`).join('\n');
+      const recent = await this.conversationsRepo.getRecentMessages(conversationId, 10);
+      const transcript = recent.map((m) => `${m.role}: ${m.content.slice(0, 180)}`).join('\n');
 
       const summaryRes = await this.llmRouter.generate({
         profile: 'fast_classify',

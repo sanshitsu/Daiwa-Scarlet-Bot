@@ -12,7 +12,7 @@ circuit_breaker:
 profiles:
   chat_agent:
     timeout_ms: 35000
-    max_output_tokens: 1500
+    max_output_tokens: 750
     chain:
       - provider: "google"
         model: "gemini-3.5-flash-lite"
@@ -37,7 +37,7 @@ profiles:
 
   coding_architect:
     timeout_ms: 50000
-    max_output_tokens: 4096
+    max_output_tokens: 2200
     chain:
       - provider: "google"
         model: "gemini-3.5-flash-lite"
@@ -62,7 +62,7 @@ profiles:
 
   creative_studio:
     timeout_ms: 45000
-    max_output_tokens: 3000
+    max_output_tokens: 1400
     chain:
       - provider: "google"
         model: "gemini-3.5-flash-lite"
@@ -83,7 +83,7 @@ profiles:
 
   fast_classify:
     timeout_ms: 15000
-    max_output_tokens: 500
+    max_output_tokens: 300
     chain:
       - provider: "google"
         model: "gemini-3.1-flash-lite"
@@ -96,7 +96,7 @@ profiles:
 
   vision_media:
     timeout_ms: 40000
-    max_output_tokens: 1500
+    max_output_tokens: 900
     chain:
       - provider: "google"
         model: "gemini-3.5-flash-lite"
